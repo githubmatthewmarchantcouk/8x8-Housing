@@ -1,0 +1,1938 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>8x8 Housing Association</title>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,300;0,400;0,700;0,800;1,400&family=Merriweather:wght@700&display=swap" rel="stylesheet" />
+  <style>
+    /* ── RESET & BASE ─────────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    /* ── BRAND TOKENS ─────────────────────────────────────────────── */
+    :root {
+      --dark-grey:    #3A3A38;
+      --off-white:    #EBEAE1;
+      --white:        #FFFFFF;
+      --teal-vibrant: #8EBEB1;
+      --teal-deep:    #04888A;
+      --green-vibrant:#C9DC50;
+      --green-deep:   #72AD6C;
+      --orange-vibrant:#FFB500;
+      --orange-deep:  #F37944;
+      --purple-vibrant:#D28DD3;
+      --purple-deep:  #816AAE;
+      --font-main:    'Archivo', sans-serif;
+      --font-serif:   'Merriweather', serif;
+    }
+
+    body {
+      font-family: var(--font-main);
+      font-weight: 400;
+      color: var(--dark-grey);
+      background: var(--white);
+      line-height: 1.6;
+    }
+
+    /* ── NAV ──────────────────────────────────────────────────────── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 48px;
+      height: 68px;
+      background: var(--dark-grey);
+    }
+
+    .nav-logo {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--white);
+      letter-spacing: -0.03em;
+      text-decoration: none;
+    }
+
+    .nav-logo span {
+      color: var(--teal-vibrant);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--off-white);
+      text-decoration: none;
+      font-size: 0.875rem;
+      font-weight: 400;
+      letter-spacing: 0.02em;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--teal-vibrant); }
+
+    .nav-cta {
+      background: transparent;
+      border: 1.5px solid var(--teal-vibrant);
+      color: var(--teal-vibrant) !important;
+      padding: 8px 20px;
+      border-radius: 4px;
+      font-weight: 700;
+      transition: background 0.2s, color 0.2s !important;
+    }
+
+    .nav-cta:hover {
+      background: var(--teal-vibrant) !important;
+      color: var(--dark-grey) !important;
+    }
+
+    /* ── HERO ─────────────────────────────────────────────────────── */
+    #home {
+      min-height: 100vh;
+      background: var(--dark-grey);
+      display: flex;
+      align-items: center;
+      padding: 120px 48px 80px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-shapes {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+
+    .shape {
+      position: absolute;
+      border-radius: 50%;
+      opacity: 0.12;
+    }
+
+    .shape-1 { width: 520px; height: 520px; background: var(--teal-deep);    top: -140px; right: -80px; }
+    .shape-2 { width: 340px; height: 340px; background: var(--green-vibrant); bottom: 60px; right: 260px; opacity: 0.08; }
+    .shape-3 { width: 180px; height: 180px; background: var(--orange-vibrant);top: 200px;  right: 480px; opacity: 0.15; }
+
+    .hero-content {
+      position: relative;
+      max-width: 680px;
+    }
+
+    .hero-label {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--teal-vibrant);
+      margin-bottom: 24px;
+    }
+
+    .hero-title {
+      font-size: clamp(2.8rem, 5vw, 4.2rem);
+      font-weight: 300;
+      color: var(--white);
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      margin-bottom: 28px;
+    }
+
+    .hero-title strong {
+      font-weight: 800;
+      display: block;
+    }
+
+    .hero-body {
+      font-size: 1.125rem;
+      color: var(--off-white);
+      max-width: 520px;
+      margin-bottom: 44px;
+      line-height: 1.7;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      background: var(--teal-deep);
+      color: var(--white);
+      border: none;
+      padding: 14px 32px;
+      font-family: var(--font-main);
+      font-size: 0.9375rem;
+      font-weight: 700;
+      border-radius: 4px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.2s, transform 0.15s;
+      display: inline-block;
+    }
+
+    .btn-primary:hover { background: #037375; transform: translateY(-1px); }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--off-white);
+      border: 1.5px solid rgba(235,234,225,0.35);
+      padding: 14px 32px;
+      font-family: var(--font-main);
+      font-size: 0.9375rem;
+      font-weight: 400;
+      border-radius: 4px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: border-color 0.2s, color 0.2s;
+      display: inline-block;
+    }
+
+    .btn-outline:hover { border-color: var(--off-white); color: var(--white); }
+
+    .hero-stats {
+      margin-top: 72px;
+      display: flex;
+      gap: 48px;
+    }
+
+    .stat-num {
+      font-family: var(--font-serif);
+      font-size: 2.4rem;
+      color: var(--teal-vibrant);
+      display: block;
+      line-height: 1;
+    }
+
+    .stat-label {
+      font-size: 0.8125rem;
+      color: rgba(235,234,225,0.65);
+      margin-top: 6px;
+    }
+
+    /* ── SECTION SCAFFOLDING ──────────────────────────────────────── */
+    section { padding: 96px 48px; }
+
+    .section-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--teal-deep);
+      margin-bottom: 16px;
+    }
+
+    .section-title {
+      font-size: clamp(2rem, 3.5vw, 2.8rem);
+      font-weight: 300;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      color: var(--dark-grey);
+      margin-bottom: 20px;
+    }
+
+    .section-title strong { font-weight: 800; }
+
+    .section-body {
+      font-size: 1.0625rem;
+      color: #5a5a58;
+      max-width: 540px;
+      line-height: 1.7;
+    }
+
+    /* ── SERVICES ─────────────────────────────────────────────────── */
+    #services {
+      background: var(--off-white);
+    }
+
+    .services-header {
+      max-width: 1100px;
+      margin: 0 auto 64px;
+    }
+
+    .services-grid {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+    }
+
+    .service-card {
+      background: var(--white);
+      border-radius: 6px;
+      padding: 40px 32px;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .service-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 48px rgba(0,0,0,0.09);
+    }
+
+    .service-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 4px;
+    }
+
+    .card-teal::before    { background: var(--teal-deep); }
+    .card-green::before   { background: var(--green-deep); }
+    .card-orange::before  { background: var(--orange-deep); }
+    .card-purple::before  { background: var(--purple-deep); }
+
+    .service-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 24px;
+      font-size: 1.4rem;
+    }
+
+    .icon-teal   { background: rgba(4,136,138,0.1); }
+    .icon-green  { background: rgba(114,173,108,0.12); }
+    .icon-orange { background: rgba(243,121,68,0.1); }
+    .icon-purple { background: rgba(129,106,174,0.1); }
+
+    .service-title {
+      font-size: 1.125rem;
+      font-weight: 700;
+      color: var(--dark-grey);
+      margin-bottom: 12px;
+    }
+
+    .service-body {
+      font-size: 0.9375rem;
+      color: #6a6a68;
+      line-height: 1.65;
+    }
+
+    /* ── PROPERTIES ───────────────────────────────────────────────── */
+    #properties { background: var(--white); }
+
+    .properties-header {
+      max-width: 1100px;
+      margin: 0 auto 56px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .properties-grid {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 28px;
+    }
+
+    .property-card {
+      border-radius: 6px;
+      overflow: hidden;
+      border: 1px solid #e4e3da;
+      transition: box-shadow 0.2s, transform 0.2s;
+    }
+
+    .property-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 20px 56px rgba(0,0,0,0.1);
+    }
+
+    .property-img {
+      height: 200px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .prop-bg-1 { background: linear-gradient(135deg, #04888A 0%, #8EBEB1 100%); }
+    .prop-bg-2 { background: linear-gradient(135deg, #72AD6C 0%, #C9DC50 100%); }
+    .prop-bg-3 { background: linear-gradient(135deg, #816AAE 0%, #D28DD3 100%); }
+
+    .property-badge {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      background: var(--white);
+      color: var(--dark-grey);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 40px;
+    }
+
+    .property-body {
+      padding: 28px;
+    }
+
+    .property-type {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--teal-deep);
+      margin-bottom: 8px;
+    }
+
+    .property-name {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--dark-grey);
+      margin-bottom: 6px;
+    }
+
+    .property-location {
+      font-size: 0.875rem;
+      color: #8a8a88;
+      margin-bottom: 20px;
+    }
+
+    .property-meta {
+      display: flex;
+      gap: 20px;
+      margin-bottom: 24px;
+      font-size: 0.875rem;
+      color: #6a6a68;
+    }
+
+    .meta-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .meta-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--teal-vibrant);
+      flex-shrink: 0;
+    }
+
+    .property-cta {
+      display: inline-block;
+      font-size: 0.875rem;
+      font-weight: 700;
+      color: var(--teal-deep);
+      text-decoration: none;
+      border-bottom: 1.5px solid var(--teal-deep);
+      padding-bottom: 2px;
+      transition: color 0.2s, border-color 0.2s;
+    }
+
+    .property-cta:hover { color: var(--dark-grey); border-color: var(--dark-grey); }
+
+    /* ── ABOUT ────────────────────────────────────────────────────── */
+    #about {
+      background: var(--dark-grey);
+      color: var(--white);
+    }
+
+    #about .section-label { color: var(--teal-vibrant); }
+    #about .section-title { color: var(--white); }
+    #about .section-body  { color: rgba(235,234,225,0.8); max-width: 580px; }
+
+    .about-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 96px;
+      align-items: center;
+    }
+
+    .values-list {
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+      margin-top: 48px;
+    }
+
+    .value-item {
+      display: flex;
+      gap: 20px;
+      align-items: flex-start;
+    }
+
+    .value-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      margin-top: 6px;
+      flex-shrink: 0;
+    }
+
+    .value-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 4px;
+    }
+
+    .value-desc {
+      font-size: 0.9375rem;
+      color: rgba(235,234,225,0.65);
+      line-height: 1.6;
+    }
+
+    .about-visual {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .about-tile {
+      border-radius: 8px;
+      padding: 32px 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      min-height: 180px;
+    }
+
+    .tile-teal   { background: var(--teal-deep); }
+    .tile-green  { background: var(--green-deep); grid-column: span 2; min-height: 120px; flex-direction: row; align-items: center; justify-content: space-between; }
+    .tile-orange { background: var(--orange-deep); }
+    .tile-purple { background: var(--purple-deep); }
+
+    .tile-num {
+      font-family: var(--font-serif);
+      font-size: 2.6rem;
+      color: rgba(255,255,255,0.9);
+      line-height: 1;
+    }
+
+    .tile-label {
+      font-size: 0.8125rem;
+      color: rgba(255,255,255,0.7);
+      margin-top: 8px;
+    }
+
+    /* ── ELIGIBILITY ──────────────────────────────────────────────── */
+    #eligibility { background: var(--off-white); }
+
+    .elig-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 80px;
+      align-items: start;
+    }
+
+    .steps {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .step {
+      display: flex;
+      gap: 24px;
+      align-items: flex-start;
+      padding-bottom: 40px;
+      position: relative;
+    }
+
+    .step:not(:last-child)::after {
+      content: '';
+      position: absolute;
+      left: 19px;
+      top: 40px;
+      bottom: 0;
+      width: 1.5px;
+      background: var(--teal-vibrant);
+      opacity: 0.4;
+    }
+
+    .step-num {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--teal-deep);
+      color: var(--white);
+      font-weight: 800;
+      font-size: 0.9rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .step-title { font-size: 1rem; font-weight: 700; margin-bottom: 6px; }
+    .step-body  { font-size: 0.9375rem; color: #6a6a68; line-height: 1.6; }
+
+    .criteria-box {
+      background: var(--white);
+      border-radius: 8px;
+      padding: 48px;
+    }
+
+    .criteria-title {
+      font-size: 1.375rem;
+      font-weight: 700;
+      margin-bottom: 28px;
+    }
+
+    .criteria-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .criteria-item {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      padding: 20px;
+      background: var(--off-white);
+      border-radius: 6px;
+    }
+
+    .criteria-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 6px;
+      background: var(--teal-deep);
+      color: var(--white);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+
+    .criteria-label {
+      font-size: 0.875rem;
+      font-weight: 700;
+      color: var(--dark-grey);
+      margin-bottom: 4px;
+    }
+
+    .criteria-desc {
+      font-size: 0.8125rem;
+      color: #7a7a78;
+      line-height: 1.5;
+    }
+
+    /* ── TESTIMONIALS ─────────────────────────────────────────────── */
+    #testimonials { background: var(--white); }
+
+    .test-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .test-header { margin-bottom: 56px; }
+
+    .test-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 28px;
+    }
+
+    .test-card {
+      background: var(--off-white);
+      border-radius: 8px;
+      padding: 40px 36px;
+      position: relative;
+    }
+
+    .test-card::before {
+      content: '\201C';
+      position: absolute;
+      top: 20px;
+      left: 28px;
+      font-family: var(--font-serif);
+      font-size: 5rem;
+      color: var(--teal-vibrant);
+      opacity: 0.4;
+      line-height: 1;
+    }
+
+    .test-quote {
+      font-size: 1.0625rem;
+      line-height: 1.7;
+      color: var(--dark-grey);
+      margin-bottom: 32px;
+      margin-top: 24px;
+    }
+
+    .test-author {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .author-avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: var(--white);
+    }
+
+    .av-teal   { background: var(--teal-deep); }
+    .av-green  { background: var(--green-deep); }
+    .av-orange { background: var(--orange-deep); }
+
+    .author-name  { font-size: 0.9375rem; font-weight: 700; }
+    .author-role  { font-size: 0.8125rem; color: #8a8a88; }
+
+    /* ── CONTACT ──────────────────────────────────────────────────── */
+    #contact {
+      background: var(--teal-deep);
+      color: var(--white);
+    }
+
+    .contact-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: start;
+    }
+
+    #contact .section-label { color: var(--teal-vibrant); }
+    #contact .section-title { color: var(--white); }
+    #contact .section-body  { color: rgba(255,255,255,0.75); max-width: 440px; }
+
+    .contact-details {
+      margin-top: 48px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .contact-row {
+      display: flex;
+      gap: 16px;
+      align-items: center;
+    }
+
+    .contact-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 8px;
+      background: rgba(255,255,255,0.12);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+
+    .contact-info-label { font-size: 0.75rem; color: rgba(255,255,255,0.55); margin-bottom: 2px; }
+    .contact-info-value { font-size: 0.9375rem; color: var(--white); font-weight: 700; }
+
+    .contact-form {
+      background: var(--white);
+      border-radius: 8px;
+      padding: 44px 40px;
+    }
+
+    .form-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--dark-grey);
+      margin-bottom: 28px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    .form-group { margin-bottom: 16px; }
+
+    label {
+      display: block;
+      font-size: 0.8125rem;
+      font-weight: 700;
+      color: var(--dark-grey);
+      margin-bottom: 6px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 12px 16px;
+      border: 1.5px solid #d8d7ce;
+      border-radius: 4px;
+      font-family: var(--font-main);
+      font-size: 0.9375rem;
+      color: var(--dark-grey);
+      background: var(--white);
+      transition: border-color 0.2s;
+      appearance: none;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--teal-deep);
+    }
+
+    textarea { resize: vertical; min-height: 100px; }
+
+    .form-btn {
+      width: 100%;
+      padding: 14px;
+      background: var(--teal-deep);
+      color: var(--white);
+      border: none;
+      border-radius: 4px;
+      font-family: var(--font-main);
+      font-size: 0.9375rem;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 8px;
+      transition: background 0.2s;
+    }
+
+    .form-btn:hover { background: #037375; }
+
+    /* ── FOOTER ───────────────────────────────────────────────────── */
+    footer {
+      background: #26252a;
+      padding: 64px 48px 40px;
+    }
+
+    .footer-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .footer-top {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 48px;
+      padding-bottom: 48px;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+      margin-bottom: 40px;
+    }
+
+    .footer-brand-name {
+      font-size: 1.375rem;
+      font-weight: 800;
+      color: var(--white);
+      letter-spacing: -0.03em;
+      margin-bottom: 16px;
+    }
+
+    .footer-brand-name span { color: var(--teal-vibrant); }
+
+    .footer-tagline {
+      font-size: 0.875rem;
+      color: rgba(255,255,255,0.5);
+      line-height: 1.65;
+      max-width: 240px;
+    }
+
+    .footer-col-title {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.4);
+      margin-bottom: 20px;
+    }
+
+    .footer-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .footer-links a {
+      font-size: 0.875rem;
+      color: rgba(255,255,255,0.6);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .footer-links a:hover { color: var(--teal-vibrant); }
+
+    .footer-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.8125rem;
+      color: rgba(255,255,255,0.35);
+    }
+
+    .footer-legal-links {
+      display: flex;
+      gap: 24px;
+    }
+
+    .footer-legal-links a {
+      color: rgba(255,255,255,0.35);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .footer-legal-links a:hover { color: rgba(255,255,255,0.65); }
+
+    /* ── ANNOUNCEMENT BANNER ──────────────────────────────────────── */
+    .banner {
+      background: var(--teal-deep);
+      color: var(--white);
+      text-align: center;
+      padding: 10px 48px;
+      font-size: 0.875rem;
+      position: relative;
+      top: 68px;
+    }
+
+    .banner a {
+      color: var(--green-vibrant);
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    /* ── CHAT LAUNCHER ────────────────────────────────────────────── */
+    [id="__8x8-chat-button-container-script_17935623146a0340d65e84a4.72043807"] { display: none; }
+
+    #custom-chat-launcher {
+      position: fixed;
+      right: -224px;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 9999;
+      display: flex;
+      align-items: stretch;
+      cursor: pointer;
+      transition: right 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+      box-shadow: -4px 4px 24px rgba(0,0,0,0.22);
+      border-radius: 12px 0 0 12px;
+      overflow: hidden;
+      font-family: var(--font-main);
+    }
+    #custom-chat-launcher:hover {
+      right: 0;
+      box-shadow: -6px 6px 32px rgba(4,136,138,0.35);
+    }
+    #chat-tab {
+      background: var(--teal-deep);
+      width: 44px;
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 18px 0;
+    }
+    #chat-tab svg { width: 22px; height: 22px; flex-shrink: 0; }
+    #chat-tab-label {
+      writing-mode: vertical-rl;
+      text-orientation: mixed;
+      transform: rotate(180deg);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--white);
+      opacity: 0.85;
+    }
+    #chat-panel {
+      background: var(--dark-grey);
+      width: 224px;
+      padding: 20px 20px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+    }
+    #chat-panel::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 0; bottom: 0;
+      width: 3px;
+      background: var(--green-vibrant);
+    }
+    #chat-panel-eyebrow {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--teal-vibrant);
+      margin-bottom: 6px;
+    }
+    #chat-panel-title {
+      font-size: 17px;
+      font-weight: 600;
+      color: var(--white);
+      line-height: 1.25;
+      margin-bottom: 10px;
+    }
+    #chat-panel-title em {
+      font-style: normal;
+      font-family: 'Merriweather', serif;
+      color: var(--green-vibrant);
+    }
+    #chat-panel-status {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      margin-bottom: 16px;
+    }
+    #chat-online-dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: var(--green-vibrant);
+      flex-shrink: 0;
+      box-shadow: 0 0 0 2px rgba(201,220,80,0.3);
+      animation: pulse-dot 2s infinite;
+    }
+    @keyframes pulse-dot {
+      0%, 100% { box-shadow: 0 0 0 2px rgba(201,220,80,0.3); }
+      50%       { box-shadow: 0 0 0 5px rgba(201,220,80,0.1); }
+    }
+    #chat-panel-status span { font-size: 12px; font-weight: 400; color: #c8c8c8; }
+    #chat-cta-btn {
+      background: var(--teal-deep);
+      color: var(--white);
+      border: 1.5px solid var(--teal-deep);
+      border-radius: 4px;
+      padding: 10px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      font-family: var(--font-main);
+      text-align: center;
+      transition: opacity 0.2s;
+      letter-spacing: 0.3px;
+      cursor: pointer;
+    }
+    #chat-cta-btn:hover { opacity: 0.85; }
+
+    /* ── CALLBACK LAUNCHER ─────────────────────────────────────────── */
+    #callback-launcher {
+      position: fixed;
+      right: -210px;
+      bottom: 40px;
+      z-index: 9998;
+      display: flex;
+      align-items: stretch;
+      cursor: pointer;
+      transition: right 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+      box-shadow: -4px 4px 24px rgba(0,0,0,0.22);
+      border-radius: 12px 0 0 12px;
+      overflow: visible;
+      font-family: var(--font-main);
+    }
+    #callback-launcher:hover {
+      right: 0;
+      box-shadow: -6px 6px 32px rgba(201,220,80,0.25);
+    }
+    #callback-tab {
+      background: var(--dark-grey);
+      width: 44px;
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 18px 0;
+      border-radius: 12px 0 0 12px;
+    }
+    #callback-tab svg { width: 22px; height: 22px; flex-shrink: 0; }
+    #callback-tab-label {
+      writing-mode: vertical-rl;
+      text-orientation: mixed;
+      transform: rotate(180deg);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--green-vibrant);
+      opacity: 0.9;
+    }
+    #callback-panel {
+      background: var(--dark-grey);
+      width: 210px;
+      padding: 20px 20px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      position: relative;
+    }
+    #callback-panel::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 0; bottom: 0;
+      width: 3px;
+      background: var(--green-vibrant);
+    }
+    #callback-panel-eyebrow {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--teal-vibrant);
+      margin-bottom: 4px;
+    }
+    #callback-panel-title {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--white);
+      line-height: 1.25;
+      margin-bottom: 12px;
+    }
+    #callback-panel-title em {
+      font-style: normal;
+      font-family: 'Merriweather', serif;
+      color: var(--green-vibrant);
+    }
+    #callback-open-btn {
+      background: var(--green-vibrant);
+      color: var(--dark-grey);
+      border: none;
+      border-radius: 4px;
+      padding: 10px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      font-family: var(--font-main);
+      text-align: center;
+      cursor: pointer;
+      transition: opacity 0.2s;
+      letter-spacing: 0.3px;
+      width: 100%;
+    }
+    #callback-open-btn:hover { opacity: 0.88; }
+
+    /* ── CALLBACK FORM POPUP ───────────────────────────────────────── */
+    #callback-form-popup {
+      display: none;
+      position: fixed;
+      bottom: 40px;
+      right: 0;
+      z-index: 10000;
+      width: 340px;
+      background: var(--dark-grey);
+      border-radius: 12px 0 0 12px;
+      box-shadow: -6px 6px 40px rgba(0,0,0,0.35);
+      font-family: var(--font-main);
+      overflow: hidden;
+      animation: slideInForm 0.35s cubic-bezier(0.34,1.56,0.64,1);
+    }
+    @keyframes slideInForm {
+      from { transform: translateX(100%); opacity: 0; }
+      to   { transform: translateX(0);   opacity: 1; }
+    }
+    #callback-form-popup.open { display: block; }
+    .cbf-header {
+      background: #26252a;
+      padding: 18px 20px 16px;
+      border-bottom: 3px solid var(--green-vibrant);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+    }
+    .cbf-eyebrow {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--teal-vibrant);
+      margin-bottom: 4px;
+    }
+    .cbf-title { font-size: 18px; font-weight: 600; color: var(--white); line-height: 1.2; }
+    .cbf-title em { font-style: normal; font-family: 'Merriweather', serif; color: var(--green-vibrant); }
+    .cbf-close {
+      background: rgba(255,255,255,0.08);
+      border: none;
+      color: #c8c8c8;
+      width: 28px; height: 28px;
+      border-radius: 6px;
+      font-size: 16px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-left: 10px;
+      margin-top: 2px;
+      transition: background 0.2s;
+    }
+    .cbf-close:hover { background: rgba(255,255,255,0.18); color: var(--white); }
+    .cbf-body { padding: 20px 20px 6px; }
+    .cbf-field { margin-bottom: 14px; }
+    .cbf-label {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: #aba999;
+      margin-bottom: 6px;
+    }
+    .cbf-input {
+      width: 100%;
+      padding: 10px 14px;
+      background: rgba(255,255,255,0.07);
+      border: 1.5px solid rgba(255,255,255,0.12);
+      border-radius: 4px;
+      color: var(--white);
+      font-size: 14px;
+      font-family: var(--font-main);
+      transition: border-color 0.2s, background 0.2s;
+      outline: none;
+    }
+    .cbf-input::placeholder { color: #6c6862; }
+    .cbf-input:focus { border-color: var(--teal-deep); background: rgba(4,136,138,0.08); }
+    select.cbf-input option { background: var(--dark-grey); color: var(--white); }
+    .cbf-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .cbf-footer { padding: 14px 20px 20px; display: flex; flex-direction: column; gap: 8px; }
+    .cbf-submit {
+      background: var(--teal-deep);
+      color: var(--white);
+      border: 1.5px solid var(--teal-deep);
+      border-radius: 4px;
+      padding: 12px;
+      font-size: 14px;
+      font-weight: 700;
+      font-family: var(--font-main);
+      cursor: pointer;
+      width: 100%;
+      transition: opacity 0.2s;
+      letter-spacing: 0.3px;
+    }
+    .cbf-submit:hover { opacity: 0.88; }
+    .cbf-cancel {
+      background: transparent;
+      color: #aba999;
+      border: 1.5px solid rgba(255,255,255,0.12);
+      border-radius: 4px;
+      padding: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      font-family: var(--font-main);
+      cursor: pointer;
+      width: 100%;
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .cbf-cancel:hover { border-color: rgba(255,255,255,0.3); color: var(--white); }
+    #cbf-success { display: none; padding: 28px 24px 24px; text-align: center; }
+    #cbf-success.show { display: block; }
+    .cbf-success-icon {
+      width: 56px; height: 56px;
+      border-radius: 50%;
+      background: rgba(201,220,80,0.15);
+      border: 2px solid var(--green-vibrant);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 24px;
+      margin: 0 auto 16px;
+    }
+    .cbf-success-title { font-size: 18px; font-weight: 600; color: var(--white); margin-bottom: 8px; }
+    .cbf-success-title em { font-style: normal; font-family: 'Merriweather', serif; color: var(--green-vibrant); }
+    .cbf-success-desc { font-size: 13px; color: #aba999; line-height: 1.6; margin-bottom: 20px; }
+    .cbf-success-close {
+      background: var(--teal-deep);
+      color: var(--white);
+      border: none;
+      border-radius: 4px;
+      padding: 10px 20px;
+      font-size: 13px;
+      font-weight: 700;
+      font-family: var(--font-main);
+      cursor: pointer;
+      transition: opacity 0.2s;
+    }
+    .cbf-success-close:hover { opacity: 0.85; }
+
+    /* ── RESPONSIVE ───────────────────────────────────────────────── */
+    @media (max-width: 900px) {
+      nav { padding: 0 24px; }
+      .nav-links { display: none; }
+      section { padding: 72px 24px; }
+      #home { padding: 110px 24px 72px; }
+      .hero-stats { flex-wrap: wrap; gap: 32px; }
+      .about-inner { grid-template-columns: 1fr; gap: 48px; }
+      .elig-inner { grid-template-columns: 1fr; gap: 48px; }
+      .contact-inner { grid-template-columns: 1fr; gap: 48px; }
+      .footer-top { grid-template-columns: 1fr 1fr; gap: 32px; }
+      .criteria-grid { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a class="nav-logo" href="#home">8x8 <span>Housing</span></a>
+    <ul class="nav-links">
+      <li><a href="#services">Services</a></li>
+      <li><a href="#properties">Properties</a></li>
+      <li><a href="#about">About Us</a></li>
+      <li><a href="#eligibility">How to Apply</a></li>
+      <li><a href="#contact" class="nav-cta">Get In Touch</a></li>
+    </ul>
+  </nav>
+
+  <!-- ANNOUNCEMENT -->
+  <div class="banner">
+    🏠 New homes now available in Southfield & Westbrook — <a href="#properties">View available properties →</a>
+  </div>
+
+  <!-- HERO -->
+  <section id="home">
+    <div class="hero-shapes">
+      <div class="shape shape-1"></div>
+      <div class="shape shape-2"></div>
+      <div class="shape shape-3"></div>
+    </div>
+    <div class="hero-content">
+      <span class="hero-label">8x8 Housing Association</span>
+      <h1 class="hero-title">
+        Everyone deserves
+        <strong>a place to call home.</strong>
+      </h1>
+      <p class="hero-body">
+        We connect people with quality, affordable housing across the region. From first-time renters to growing families, 8x8 Housing is here to make sure no one is left without a safe, comfortable home.
+      </p>
+      <div class="hero-actions">
+        <a href="#properties" class="btn-primary">Find a Home</a>
+        <a href="#eligibility" class="btn-outline">Check Your Eligibility</a>
+      </div>
+      <div class="hero-stats">
+        <div>
+          <span class="stat-num">2,400+</span>
+          <div class="stat-label">Homes managed</div>
+        </div>
+        <div>
+          <span class="stat-num">98%</span>
+          <div class="stat-label">Resident satisfaction</div>
+        </div>
+        <div>
+          <span class="stat-num">30 yrs</span>
+          <div class="stat-label">Serving the community</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services">
+    <div class="services-header">
+      <div class="section-label">What We Offer</div>
+      <h2 class="section-title">Built around <strong>your needs.</strong></h2>
+      <p class="section-body">From affordable rentals to support services, we go beyond bricks and mortar. Our mission is your wellbeing — from the day you move in and every day after.</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card card-teal">
+        <div class="service-icon icon-teal">🏠</div>
+        <div class="service-title">Affordable Rentals</div>
+        <p class="service-body">Quality homes at rents set below market rate. We make sure cost is never a barrier to a safe, comfortable place to live — no matter your circumstances.</p>
+      </div>
+      <div class="service-card card-green">
+        <div class="service-icon icon-green">🔑</div>
+        <div class="service-title">Shared Ownership</div>
+        <p class="service-body">Buy a share of your home — between 25% and 75% — and pay a subsidised rent on the rest. A clear, supported path to owning your own home.</p>
+      </div>
+      <div class="service-card card-orange">
+        <div class="service-icon icon-orange">🤝</div>
+        <div class="service-title">Resident Support</div>
+        <p class="service-body">Our dedicated team is here for you — whether you need help with housing benefits, managing tenancy, or connecting to local community services.</p>
+      </div>
+      <div class="service-card card-purple">
+        <div class="service-icon icon-purple">🔧</div>
+        <div class="service-title">Repairs & Maintenance</div>
+        <p class="service-body">Fast, reliable repairs handled by skilled tradespeople. We take pride in keeping our homes in excellent condition — for the long term.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROPERTIES -->
+  <section id="properties">
+    <div class="properties-header">
+      <div>
+        <div class="section-label">Available Homes</div>
+        <h2 class="section-title">Find <strong>your next home.</strong></h2>
+      </div>
+      <a href="#contact" class="btn-primary">Register Your Interest</a>
+    </div>
+    <div class="properties-grid">
+
+      <div class="property-card">
+        <div class="property-img prop-bg-1">
+          🏢
+          <span class="property-badge">Available Now</span>
+        </div>
+        <div class="property-body">
+          <div class="property-type">Affordable Rent</div>
+          <div class="property-name">Meridian Court</div>
+          <div class="property-location">📍 Southfield, Central District</div>
+          <div class="property-meta">
+            <div class="meta-item"><span class="meta-dot"></span>2 bedrooms</div>
+            <div class="meta-item"><span class="meta-dot"></span>1 bathroom</div>
+            <div class="meta-item"><span class="meta-dot"></span>4th floor</div>
+          </div>
+          <a href="#contact" class="property-cta">Express Interest →</a>
+        </div>
+      </div>
+
+      <div class="property-card">
+        <div class="property-img prop-bg-2">
+          🏡
+          <span class="property-badge">Available Now</span>
+        </div>
+        <div class="property-body">
+          <div class="property-type">Shared Ownership</div>
+          <div class="property-name">Birchwood Gardens</div>
+          <div class="property-location">📍 Westbrook, North Quarter</div>
+          <div class="property-meta">
+            <div class="meta-item"><span class="meta-dot"></span>3 bedrooms</div>
+            <div class="meta-item"><span class="meta-dot"></span>2 bathrooms</div>
+            <div class="meta-item"><span class="meta-dot"></span>Garden</div>
+          </div>
+          <a href="#contact" class="property-cta">Express Interest →</a>
+        </div>
+      </div>
+
+      <div class="property-card">
+        <div class="property-img prop-bg-3">
+          🏘️
+          <span class="property-badge">Coming Soon</span>
+        </div>
+        <div class="property-body">
+          <div class="property-type">Affordable Rent</div>
+          <div class="property-name">The Larches</div>
+          <div class="property-location">📍 Eastholm, Riverside</div>
+          <div class="property-meta">
+            <div class="meta-item"><span class="meta-dot"></span>1 bedroom</div>
+            <div class="meta-item"><span class="meta-dot"></span>1 bathroom</div>
+            <div class="meta-item"><span class="meta-dot"></span>Parking</div>
+          </div>
+          <a href="#contact" class="property-cta">Join Waiting List →</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="about-inner">
+      <div>
+        <div class="section-label">About 8x8 Housing</div>
+        <h2 class="section-title">More than housing.<br><strong>Real community.</strong></h2>
+        <p class="section-body">For 30 years, 8x8 Housing Association has been a trusted partner for thousands of residents across the region. We believe a great home is the foundation for everything — and we work every day to build and maintain communities where people truly thrive.</p>
+        <div class="values-list">
+          <div class="value-item">
+            <div class="value-dot" style="background:var(--teal-vibrant)"></div>
+            <div>
+              <div class="value-title">People first</div>
+              <div class="value-desc">Every decision we make starts with the people who live in our homes.</div>
+            </div>
+          </div>
+          <div class="value-item">
+            <div class="value-dot" style="background:var(--green-vibrant)"></div>
+            <div>
+              <div class="value-title">Accountability</div>
+              <div class="value-desc">We are open, honest, and answerable to our residents and the communities we serve.</div>
+            </div>
+          </div>
+          <div class="value-item">
+            <div class="value-dot" style="background:var(--orange-vibrant)"></div>
+            <div>
+              <div class="value-title">Long-term thinking</div>
+              <div class="value-desc">We invest in homes and communities to last — not just for today, but for generations.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="about-visual">
+        <div class="about-tile tile-teal">
+          <div class="tile-num">2,400</div>
+          <div class="tile-label">Homes under management</div>
+        </div>
+        <div class="about-tile tile-orange">
+          <div class="tile-num">30+</div>
+          <div class="tile-label">Years of service</div>
+        </div>
+        <div class="about-tile tile-green">
+          <div>
+            <div class="tile-num">98%</div>
+            <div class="tile-label">Resident satisfaction score</div>
+          </div>
+          <div style="font-size:3rem; opacity:0.35;">⭐</div>
+        </div>
+        <div class="about-tile tile-purple" style="grid-column: 1 / -1; min-height: 100px;">
+          <div class="tile-num" style="font-size:1.8rem;">Registered provider</div>
+          <div class="tile-label">Regulated by the Regulator of Social Housing</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ELIGIBILITY / HOW TO APPLY -->
+  <section id="eligibility">
+    <div class="elig-inner">
+      <div>
+        <div class="section-label">How to Apply</div>
+        <h2 class="section-title">Three steps to <strong>your new home.</strong></h2>
+        <p class="section-body">Our application process is straightforward and supportive. We're with you at every step.</p>
+        <div class="steps" style="margin-top:40px;">
+          <div class="step">
+            <div class="step-num">1</div>
+            <div>
+              <div class="step-title">Check eligibility</div>
+              <div class="step-body">See whether you meet our criteria based on your income, household size, and local connection.</div>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">2</div>
+            <div>
+              <div class="step-title">Submit your application</div>
+              <div class="step-body">Complete our short online form. We'll confirm receipt within two working days.</div>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">3</div>
+            <div>
+              <div class="step-title">Meet our team</div>
+              <div class="step-body">A friendly housing officer will guide you through next steps, viewings, and your offer.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="criteria-box">
+        <div class="criteria-title">Eligibility Criteria</div>
+        <div class="criteria-grid">
+          <div class="criteria-item">
+            <div class="criteria-icon">💷</div>
+            <div>
+              <div class="criteria-label">Income Threshold</div>
+              <div class="criteria-desc">Household income below £60,000 per year for most schemes.</div>
+            </div>
+          </div>
+          <div class="criteria-item">
+            <div class="criteria-icon">📍</div>
+            <div>
+              <div class="criteria-label">Local Connection</div>
+              <div class="criteria-desc">Live or work in the area, or have a close family connection.</div>
+            </div>
+          </div>
+          <div class="criteria-item">
+            <div class="criteria-icon">🏠</div>
+            <div>
+              <div class="criteria-label">Housing Need</div>
+              <div class="criteria-desc">Currently in unsuitable, overcrowded, or unaffordable accommodation.</div>
+            </div>
+          </div>
+          <div class="criteria-item">
+            <div class="criteria-icon">📋</div>
+            <div>
+              <div class="criteria-label">No Owned Property</div>
+              <div class="criteria-desc">You must not already own a home (shared ownership applicants only).</div>
+            </div>
+          </div>
+          <div class="criteria-item">
+            <div class="criteria-icon">✅</div>
+            <div>
+              <div class="criteria-label">Right to Reside</div>
+              <div class="criteria-desc">You have the legal right to live in the UK.</div>
+            </div>
+          </div>
+          <div class="criteria-item">
+            <div class="criteria-icon">📞</div>
+            <div>
+              <div class="criteria-label">Not Sure?</div>
+              <div class="criteria-desc">Call us — our team will help you understand your options.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section id="testimonials">
+    <div class="test-inner">
+      <div class="test-header">
+        <div class="section-label">Resident Stories</div>
+        <h2 class="section-title">What our residents <strong>are saying.</strong></h2>
+      </div>
+      <div class="test-grid">
+        <div class="test-card">
+          <p class="test-quote">"8x8 Housing changed everything for us. We were struggling to find anything affordable, and within three months of applying they found us a beautiful flat. The team were so kind and patient throughout."</p>
+          <div class="test-author">
+            <div class="author-avatar av-teal">SR</div>
+            <div>
+              <div class="author-name">Sarah R.</div>
+              <div class="author-role">Resident since 2021, Meridian Court</div>
+            </div>
+          </div>
+        </div>
+        <div class="test-card">
+          <p class="test-quote">"The shared ownership scheme made buying my first home something I could actually picture. The housing officer explained everything clearly, and I never felt rushed or out of my depth."</p>
+          <div class="test-author">
+            <div class="author-avatar av-green">DM</div>
+            <div>
+              <div class="author-name">Daniel M.</div>
+              <div class="author-role">Shared owner since 2022, Birchwood Gardens</div>
+            </div>
+          </div>
+        </div>
+        <div class="test-card">
+          <p class="test-quote">"When our boiler broke mid-winter, someone was out to fix it the very next morning. That's the kind of care that makes all the difference. 8x8 Housing genuinely looks after its residents."</p>
+          <div class="test-author">
+            <div class="author-avatar av-orange">PK</div>
+            <div>
+              <div class="author-name">Priya K.</div>
+              <div class="author-role">Resident since 2019, Eastholm</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="contact-inner">
+      <div>
+        <div class="section-label">Get In Touch</div>
+        <h2 class="section-title">We're here to <strong>help.</strong></h2>
+        <p class="section-body">Whether you have a question about applying, want to know more about a specific property, or need support as a resident — our team is ready to hear from you.</p>
+        <div class="contact-details">
+          <div class="contact-row">
+            <div class="contact-icon">📞</div>
+            <div>
+              <div class="contact-info-label">Phone</div>
+              <div class="contact-info-value">0800 888 8x8 (0800 888 8282)</div>
+            </div>
+          </div>
+          <div class="contact-row">
+            <div class="contact-icon">✉️</div>
+            <div>
+              <div class="contact-info-label">Email</div>
+              <div class="contact-info-value">hello@8x8housing.org.uk</div>
+            </div>
+          </div>
+          <div class="contact-row">
+            <div class="contact-icon">🕐</div>
+            <div>
+              <div class="contact-info-label">Office Hours</div>
+              <div class="contact-info-value">Mon–Fri, 9:00 AM – 5:30 PM</div>
+            </div>
+          </div>
+          <div class="contact-row">
+            <div class="contact-icon">📍</div>
+            <div>
+              <div class="contact-info-label">Address</div>
+              <div class="contact-info-value">8x8 House, Civic Quarter, Central District</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="contact-form">
+        <div class="form-title">Send us a message</div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="fname">First Name</label>
+            <input type="text" id="fname" placeholder="Jane" />
+          </div>
+          <div class="form-group">
+            <label for="lname">Last Name</label>
+            <input type="text" id="lname" placeholder="Smith" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="email">Email Address</label>
+          <input type="email" id="email" placeholder="jane.smith@email.com" />
+        </div>
+        <div class="form-group">
+          <label for="enquiry">Enquiry Type</label>
+          <select id="enquiry">
+            <option value="">Select an option…</option>
+            <option>Applying for a home</option>
+            <option>Existing tenancy query</option>
+            <option>Repair or maintenance</option>
+            <option>Shared ownership</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="message">Message</label>
+          <textarea id="message" placeholder="Tell us how we can help…"></textarea>
+        </div>
+        <button class="form-btn" onclick="alert('Thank you — we\'ll be in touch within two working days.')">Send Message</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div>
+          <div class="footer-brand-name">8x8 <span>Housing</span></div>
+          <p class="footer-tagline">Connecting people with quality, affordable homes — and the support to make them their own.</p>
+        </div>
+        <div>
+          <div class="footer-col-title">Services</div>
+          <ul class="footer-links">
+            <li><a href="#services">Affordable Rentals</a></li>
+            <li><a href="#services">Shared Ownership</a></li>
+            <li><a href="#services">Resident Support</a></li>
+            <li><a href="#services">Repairs</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-col-title">Information</div>
+          <ul class="footer-links">
+            <li><a href="#eligibility">How to Apply</a></li>
+            <li><a href="#properties">Properties</a></li>
+            <li><a href="#about">About Us</a></li>
+            <li><a href="#testimonials">Resident Stories</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-col-title">Help</div>
+          <ul class="footer-links">
+            <li><a href="#contact">Contact Us</a></li>
+            <li><a href="#contact">Emergency Repairs</a></li>
+            <li><a href="#contact">Make a Complaint</a></li>
+            <li><a href="#contact">Accessibility</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 8x8 Housing Association, 2026. Registered provider of social housing.</span>
+        <div class="footer-legal-links">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Cookie Policy</a>
+          <a href="#">Terms of Use</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+
+  <!-- ══════ CALLBACK LAUNCHER TAB ══════ -->
+  <div id="callback-launcher" role="button" aria-label="Request a Callback" tabindex="0">
+    <div id="callback-tab">
+      <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.68A2 2 0 012 1h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 8.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"
+              stroke="#C9DC50" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span id="callback-tab-label">Call</span>
+    </div>
+    <div id="callback-panel">
+      <div>
+        <div id="callback-panel-eyebrow">Free · No Wait</div>
+        <div id="callback-panel-title">We'll call <em>you back.</em></div>
+      </div>
+      <button id="callback-open-btn" onclick="openCallbackForm(event)">Request a Callback →</button>
+    </div>
+  </div>
+
+  <!-- ══════ CALLBACK FORM POPUP ══════ -->
+  <div id="callback-form-popup">
+    <div class="cbf-header">
+      <div class="cbf-header-text">
+        <div class="cbf-eyebrow">8x8 Housing · Callback</div>
+        <div class="cbf-title">We'll call <em>you back.</em></div>
+      </div>
+      <button class="cbf-close" onclick="closeCallbackForm()" aria-label="Close">✕</button>
+    </div>
+    <form name="WebCallBack" action="https://vcc-eu5.8x8.com/SC/webcallback.php" method="get"
+          oninput="(function(f){ f.extTransactionData.value = '[Name|' + f.fname.value + ' ' + f.lname.value + '][Location|' + f.elements.location.value + '][Reason|' + f.reason.value + ']'; })(document.WebCallBack)">
+      <input type="hidden" name="extTransactionData"/>
+      <input type="hidden" name="tenant"          value="uksalesenablement47801"/>
+      <input type="hidden" name="token"           value="6417c61d2e76696a46841e53a00368a6441978972cdf471ac2d39307e14df09e"/>
+      <input type="hidden" name="channel_number"  value="442039845210"/>
+      <input type="hidden" name="callback_type"   value="2"/>
+      <input type="hidden" name="queue_id"        value="109"/>
+      <div class="cbf-body">
+        <div class="cbf-row">
+          <div class="cbf-field">
+            <label class="cbf-label" for="cb-fname">First name</label>
+            <input class="cbf-input" type="text" id="cb-fname" name="fname" placeholder="Jane"/>
+          </div>
+          <div class="cbf-field">
+            <label class="cbf-label" for="cb-lname">Last name</label>
+            <input class="cbf-input" type="text" id="cb-lname" name="lname" placeholder="Smith"/>
+          </div>
+        </div>
+        <div class="cbf-field">
+          <label class="cbf-label" for="cb-location">Location</label>
+          <input class="cbf-input" type="text" id="cb-location" name="location" placeholder="e.g. Southfield"/>
+        </div>
+        <div class="cbf-field">
+          <label class="cbf-label" for="cb-reason">Reason for call</label>
+          <select class="cbf-input" id="cb-reason" name="reason">
+            <option value="Finding a Home">Finding a Home</option>
+            <option value="Shared Ownership">Shared Ownership</option>
+            <option value="Existing Tenancy" selected>Existing Tenancy</option>
+            <option value="Repairs & Maintenance">Repairs &amp; Maintenance</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+        <div class="cbf-field">
+          <label class="cbf-label" for="cb-phone">Phone number</label>
+          <input class="cbf-input" type="tel" id="cb-phone" name="phone" placeholder="+44 20 1234 5678"/>
+        </div>
+      </div>
+      <div class="cbf-footer">
+        <button type="submit" class="cbf-submit">📞 Call Me Back</button>
+        <button type="button" class="cbf-cancel" onclick="closeCallbackForm()">Cancel</button>
+      </div>
+    </form>
+    <div id="cbf-success">
+      <div class="cbf-success-icon">✓</div>
+      <div class="cbf-success-title">We'll call you <em>back.</em></div>
+      <p class="cbf-success-desc">Your callback request has been received. A member of the 8x8 Housing team will call you on the number provided shortly.</p>
+      <button class="cbf-success-close" onclick="closeCallbackForm()">Done</button>
+    </div>
+  </div>
+
+  <!-- ══════ CHAT LAUNCHER ══════ -->
+  <div id="custom-chat-launcher" role="button" aria-label="Chat with us" tabindex="0">
+    <div id="chat-tab">
+      <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M21 15C21 15.5304 20.7893 16.0391 20.4142 16.4142C20.0391 16.7893 19.5304 17 19 17H7L3 21V5C3 4.46957 3.21071 3.96086 3.58579 3.58579C3.96086 3.21071 4.46957 3 5 3H19C19.5304 3 20.0391 3.21071 20.4142 3.58579C20.7893 3.96086 21 4.46957 21 5V15Z"
+              stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="8.5"  cy="10" r="1.25" fill="white"/>
+        <circle cx="12"   cy="10" r="1.25" fill="white"/>
+        <circle cx="15.5" cy="10" r="1.25" fill="white"/>
+      </svg>
+      <span id="chat-tab-label">Chat</span>
+    </div>
+    <div id="chat-panel">
+      <div>
+        <div id="chat-panel-eyebrow">8x8 Housing · Live Support</div>
+        <div id="chat-panel-title">Talk to us <em>now.</em></div>
+        <div id="chat-panel-status">
+          <div id="chat-online-dot"></div>
+          <span>Agents online &amp; ready</span>
+        </div>
+      </div>
+      <div id="chat-cta-btn">Start a conversation →</div>
+    </div>
+  </div>
+
+  <!-- 8x8 chat widget container (hidden — triggered via custom launcher) -->
+  <div id="__8x8-chat-button-container-script_17935623146a0340d65e84a4.72043807"></div>
+
+  <!-- 8x8 Chat Widget Script -->
+  <script type="text/javascript">
+    (function(c, f, ef){
+        var typeofC = Object.prototype.toString.call(c);
+        var props = (typeofC === '[object Object]' && c) || {};
+        var cb = f || (typeofC === '[object Function]' && c);
+        var config = {
+            scriptUuid: "script_17935623146a0340d65e84a4.72043807",
+            tenant: "dWtzYWxlc2VuYWJsZW1lbnQ0NzgwMQ",
+            channelName: "8x8 Housing",
+            channelUuid: "nZtBIQRuTFigtGCKXnvJ9g",
+            domain: "https://vcc-eu5.8x8.com",
+            buttonContainerId: "__8x8-chat-button-container-script_17935623146a0340d65e84a4.72043807",
+            align: "right",
+        };
+        var url = new URL("https://cloud8-cc-geo.8x8.com/vcc-chat-channels/public/webchat/discovery");
+        var params = { domain: config.domain, tenant: config.tenant, channelUuid: config.channelUuid };
+        url.search = new URLSearchParams(params).toString();
+        fetch(url)
+            .then(response => response.json())
+            .then(data => config.domain = !data.domain ? config.domain : data.domain)
+            .catch(error => console.warn('Failed to retrieve override domain, will continue using ', config.domain, error))
+            .finally(() => loadChat());
+        function loadChat() {
+            var se = document.createElement("script");
+            se.type = "text/javascript";
+            se.async = true;
+            se.src = props.loaderURL || (config.domain + "/CHAT/common/js/chatv3.js");
+            Object.keys(config).forEach(function (k) { se.dataset[k] = config[k] });
+            Object.keys(props).forEach(function (k) { se.dataset[k] = props[k] });
+            function handleInitEvent(e) {
+                var initFn = e.detail.init;
+                initFn(config, cb);
+                se.removeEventListener('init', handleInitEvent)
+            }
+            function handleErrorEvent(e) {
+                ef && ef(e);
+                se.removeEventListener('customerror', handleErrorEvent);
+            }
+            se.addEventListener('init', handleInitEvent);
+            se.addEventListener('customerror', handleErrorEvent);
+            var os = document.getElementsByTagName("script")[0];
+            os.parentNode.insertBefore(se, os);
+        }
+    })();
+  </script>
+
+  <!-- Callback & Chat interaction scripts -->
+  <script>
+    function openCallbackForm(e) {
+      if (e) e.stopPropagation();
+      document.querySelector('#callback-form-popup form').style.display = '';
+      document.getElementById('cbf-success').classList.remove('show');
+      document.getElementById('callback-form-popup').classList.add('open');
+      document.getElementById('callback-launcher').style.display = 'none';
+    }
+    function closeCallbackForm() {
+      document.getElementById('callback-form-popup').classList.remove('open');
+      document.getElementById('callback-launcher').style.display = 'flex';
+    }
+    document.querySelector('#callback-form-popup form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      var form = document.WebCallBack;
+      form.extTransactionData.value =
+        '[Name|'     + form.fname.value + ' ' + form.lname.value + ']' +
+        '[Location|' + form.elements['location'].value + ']' +
+        '[Reason|'   + form.reason.value + ']';
+      var params = new URLSearchParams(new FormData(this));
+      var requestUrl = this.action + '?' + params.toString();
+      fetch(requestUrl, { method: 'GET', mode: 'no-cors' }).catch(function() {});
+      this.style.display = 'none';
+      document.getElementById('cbf-success').classList.add('show');
+    });
+    document.getElementById('callback-launcher').addEventListener('keydown', function(e) {
+      if (e.key === 'Enter' || e.key === ' ') openCallbackForm(null);
+    });
+    function triggerChat() {
+      var btn = document.querySelector(
+        '#__8x8-chat-button-container-script_17935623146a0340d65e84a4\\.72043807 button, ' +
+        '#__8x8-chat-button-container-script_17935623146a0340d65e84a4\\.72043807 [role="button"], ' +
+        '#__8x8-chat-button-container-script_17935623146a0340d65e84a4\\.72043807 a'
+      );
+      if (btn) btn.click();
+    }
+    var chatLauncher = document.getElementById('custom-chat-launcher');
+    chatLauncher.addEventListener('click', triggerChat);
+    chatLauncher.addEventListener('keydown', function(e) {
+      if (e.key === 'Enter' || e.key === ' ') triggerChat();
+    });
+  </script>
+</body>
+</html>
